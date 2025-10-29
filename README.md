@@ -23,12 +23,7 @@ This repository contains scrapers (using Playwright + stealth), embedding and FA
 
 ## Quick start
 
-1) Create and activate a Python virtual environment (recommended):
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+1) Create and activate a Conda Python virtual environment (non optional):
 
 2) Install dependencies:
 
@@ -65,27 +60,24 @@ This runs `trader_agent()` which:
 
 - Data storage: embeddings and events are saved to the local database.
 
-## Important security note
-
-There is a hard-coded Telegram token and chat id inside `utils/telegram_bot.py`. That is insecure — move those values into the `.env` file and update `telegram_bot.py` to read `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_CHAT_ID` from `config.settings` (these variables are already loaded there). Do not commit secrets to source control.
-
 ## Dependencies
 
 See `requirements.txt`. Key dependencies include:
-- openai (OpenAI client)
+- openai
 - requests
-- playwright + playwright_stealth (browser automation)
+- playwright + playwright_stealth 
 - lxml
 - numpy (< 2 in the current requirements file)
 - faiss (local installation may vary by platform)
-- python-telegram-bot (or `telegram` package listed)
+- python-telegram-bot 
 - dotenv
+- ollama
 
-Note: `faiss` install varies by platform. On Linux you can often install `faiss-cpu` via pipwheel or conda: `pip install faiss-cpu` or `conda install -c pytorch faiss-cpu`.
+Note: `faiss` install varies by platform. On Linux you can run `conda install -c pytorch faiss-cpu`.
 
 ## Tests
 
-There is a simple `test/test.py` used for quick local checks. There are no formal unit tests; consider adding pytest-based tests for scrapers and FAISS search logic.
+There is a simple `test/test.py` used for quick local checks. There are no formal unit tests yet.
 
 ## Troubleshooting
 

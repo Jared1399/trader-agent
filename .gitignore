@@ -1,0 +1,8 @@
+*/__pycache__
+__pycache__
+.env
+data/*
+!data/.gitkeep
+agent_prompts/*
+!agent_prompts/.gitkeep
+ollama.log

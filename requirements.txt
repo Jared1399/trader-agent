@@ -1,0 +1,13 @@
+openai
+requests
+playwright
+playwright_stealth
+lxml
+numpy<2
+charset-normalizer
+telegram
+faiss
+sqlite3
+dotenv
+questionary
+ollama
